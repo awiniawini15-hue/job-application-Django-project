@@ -1,0 +1,82 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<center>
+<h1>Employee Records</h1>
+<button style="background-color: rgb(31, 31, 75); padding: 9px; border-radius: 5px;margin-left: 10px;margin-top:2px;">
+    <a href="{% url 'jobapplication_add' %}" style="text-decoration: none; font-size: 20px;color: rgb(243, 242, 245);" >Add</a>
+</button>
+<br><br>
+<table border="2" style="width: 80%; text-align: center;border-collapse: collapse;border-width: 3px;padding: 50px 30px;margin-top:10px;"> 
+    <tr style="background-color:rgb(31, 31, 75);color:white; height: 40px;">
+        
+        <th>Fullname</th>
+        <th>Email</th>
+        <th>phone mumber</th>
+        <th>Position Applied</th>
+        <th>salary</th>
+        <th>Application status</th>
+        <th>Availability</th>
+        <th>Actions</th>
+    </tr>
+
+    {% for job in jobapplications %}
+    <tr style="width: 20px;width: 20px;">
+        
+        <td>{{ job.full_name }}</td>
+        <td>{{ job.email }}</td>
+        <td>{{ job.phone_number}}</td>
+        <td>{{ job.position_applied }}</td>
+        <td>{{ job.desired_salary}}</td>
+        <td>{{ job.get_application_status_display}}</td>
+        <td>{{ job.is_available_full_time}}</td>
+        <td>
+        <div style="display: flex;gap: 10px;justify-content: center;">
+            <button style="background-color: rgb(110, 170, 140);padding: 3px 5px;width: 80px;border-radius: 4px;;">
+                <a href="{% url 'jobapplication_edit' job.id %}" style=" color: black;text-decoration: none;color: rgb(5, 1, 1)">Edit</a>
+            </button>
+            <button style="background-color: rgb(176, 110, 110);padding: 3px 5px;width: 80px;padding-left: 2px;border-radius: 5px;">
+                <a href="{% url 'jobapplication_delete' job.id %}" style=" color: black;text-decoration: none;">Delete</a>
+            </button>
+        </div>
+        </td>
+    
+    </tr>
+    {% endfor %}  
+</table>
+</center>
+
+<br><br><br><br><br><br>
+<footer>
+    <div class="a5">
+        <a href="#" >Wipro.com</a> |
+        <a href="#">Explore All Jobs</a> |
+        <a href="#">Privacy policy</a> |
+        <a href="#">Terms of use</a> |
+        <a href="#">Fraud Awareness</a> |
+        <a href="#">Wipro Locations</a> |
+        <a href="#">Cookie Consent Manager</a>
+        <br>
+        <p style="font-size: 30px;padding-top: -20px;">&copy; 2024 Wipro Limited. All rights reserved.</p>
+    </div>
+<div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:-60px;margin-left: 700px;">
+
+    <a href="https://www.facebook.com/" style="display:inline-block;padding:8px;border-radius:6px;background:rgba(255,255,255,0.03);color:white;text-decoration:none;font-weight:600;font-size:1.2rem;">
+        <i class="bi bi-facebook"></i>
+    </a>
+
+    <a href="https://www.instagram.com/" style="display:inline-block;padding:8px;border-radius:6px;background:rgba(255,255,255,0.03);color:white;text-decoration:none;font-weight:600;font-size:1.2rem;">
+        <i class="bi bi-instagram"></i>
+    </a>
+
+    <a href="https://x.com/" style="display:inline-block;padding:8px;border-radius:6px;background:rgba(255,255,255,0.03);color:white;text-decoration:none;font-weight:600;font-size:1.2rem;">
+        <i class="bi bi-twitter-x"></i>
+    </a>
+
+</div>
+
+   
+    
+</footer>
+{% endblock %}

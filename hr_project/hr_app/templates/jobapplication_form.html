@@ -1,0 +1,10 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<form method="post" enctype="multipart/form-data" style="border: 5px solid rgb(31, 31, 75); align-items: center;width:30%;padding: 20px;height: 500px;">
+{% csrf_token %}
+{{ form.as_p }}
+<button type="submit" style="color: rgb(31, 31, 75);border-radius: 3px;background-color: rgb(31, 29, 84);;color: white;"><b>SAVE</b></button>
+</form>
+{% endblock %}
